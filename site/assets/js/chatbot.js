@@ -265,7 +265,11 @@
 
   /* ---------- Idle attention: show greeting bubble after a moment ---------- */
   setTimeout(() => {
-    if (!panel.classList.contains('open')) greet.classList.add('show');
+    if (!panel.classList.contains('open')) {
+      greet.classList.add('show');
+      // auto-hide so the bubble never sits on top of page content
+      setTimeout(() => greet.classList.remove('show'), 7000);
+    }
   }, 2600);
 
   /* Periodic cute "hop" */

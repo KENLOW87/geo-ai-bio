@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=svc2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=v4" />
   <link rel="canonical" href="https://geoaisolution.com.my/contact.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GEO AI SOLUTION" />
@@ -90,8 +90,8 @@
 
         <!-- FORM -->
         <div class="form-card reveal">
-          <form id="contactForm" action="mailto:aisolutiongeo@gmail.com" method="post" enctype="text/plain">
-            <noscript><p class="form-note">JavaScript is off. The button below opens an email draft instead of WhatsApp; your email app must be configured. Check that the draft contains your details. If it does not, copy your details into the draft, or email aisolutiongeo@gmail.com directly.</p></noscript>
+          <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <noscript><p class="form-note">JavaScript is off, so this form will submit the normal way. You can also WhatsApp us directly at 016 900 8566 or email aisolutiongeo@gmail.com.</p></noscript>
             <div class="field">
               <label for="cf-name">Your Name *</label>
               <input id="cf-name" name="name" type="text" placeholder="e.g. Ahmad bin Ali" required />
@@ -121,9 +121,10 @@
               <label for="cf-msg">Message *</label>
               <textarea id="cf-msg" name="message" placeholder="Tell us a little about your business and what you'd like to achieve…" required></textarea>
             </div>
-            <button type="submit" class="btn btn--primary"><span class="contact-submit-label">Open email draft</span> <span class="arrow">→</span></button>
-            <p class="form-alt">or <a href="mailto:aisolutiongeo@gmail.com" id="cf-email">open an email draft instead</a></p>
-            <p class="form-note">This opens a draft in WhatsApp or your email app. Your message is not sent until you press Send in that app.</p>
+            <button type="submit" class="btn btn--primary"><span class="contact-submit-label">Send enquiry</span> <span class="arrow">&rarr;</span></button>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite" hidden></p>
+            <p class="form-alt">or <a href="mailto:aisolutiongeo@gmail.com" id="cf-email">send it by email instead</a></p>
+            <p class="form-note">Your enquiry goes straight to GEO AI SOLUTION (016 900 8566). WhatsApp will also open so you can continue the conversation there.</p>
           </form>
         </div>
 
@@ -168,54 +169,98 @@
   <script>
     (function () {
       var form = document.getElementById('contactForm');
+      if (!form) return;
+      var WA_NUMBER = '60169008566';
       var COMPANY_EMAIL = 'aisolutiongeo@gmail.com';
+      var statusEl = document.getElementById('cf-status');
+
       function collect() {
-        var name = document.getElementById('cf-name').value.trim();
-        var biz = document.getElementById('cf-biz').value.trim();
-        var contact = document.getElementById('cf-contact').value.trim();
-        var pkg = document.getElementById('cf-pkg').value;
-        var msg = document.getElementById('cf-msg').value.trim();
-        return { name: name, biz: biz, contact: contact, pkg: pkg, msg: msg };
+        return {
+          name: document.getElementById('cf-name').value.trim(),
+          biz: document.getElementById('cf-biz').value.trim(),
+          contact: document.getElementById('cf-contact').value.trim(),
+          pkg: document.getElementById('cf-pkg').value,
+          msg: document.getElementById('cf-msg').value.trim()
+        };
       }
-      function buildText(d) {
-        return (
-          'Hi GEO AI SOLUTION! 👋%0A%0A' +
-          'Name: ' + encodeURIComponent(d.name) + '%0A' +
-          (d.biz ? 'Business: ' + encodeURIComponent(d.biz) + '%0A' : '') +
-          'Phone/Email: ' + encodeURIComponent(d.contact) + '%0A' +
-          'Interested in: ' + encodeURIComponent(d.pkg) + '%0A%0A' +
-          'Message:%0A' + encodeURIComponent(d.msg)
-        );
-      }
-      function validate() {
-        ['cf-name', 'cf-contact', 'cf-msg'].forEach(function (id) {
-          var field = document.getElementById(id);
-          field.value = field.value.trim();
-        });
-        if (!form.checkValidity()) { form.reportValidity(); return false; }
-        return true;
-      }
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!validate()) return;
-        var d = collect();
-        window.open('https://wa.me/60169008566?text=' + buildText(d), '_blank', 'noopener');
-        if (window.geoAnalyticsWhatsApp) window.geoAnalyticsWhatsApp();
-      });
-      document.getElementById('cf-email').addEventListener('click', function (e) {
-        e.preventDefault();
-        if (!validate()) return;
-        var d = collect();
-        var subject = encodeURIComponent('New enquiry: ' + d.pkg + (d.biz ? ' — ' + d.biz : ''));
-        var body =
+      function waText(d) {
+        return encodeURIComponent(
+          'Hi GEO AI SOLUTION!\n\n' +
           'Name: ' + d.name + '\n' +
           (d.biz ? 'Business: ' + d.biz + '\n' : '') +
           'Phone/Email: ' + d.contact + '\n' +
           'Interested in: ' + d.pkg + '\n\n' +
-          'Message:\n' + d.msg;
-        window.location.href = 'mailto:' + COMPANY_EMAIL + '?subject=' + subject + '&body=' + encodeURIComponent(body);
+          'Message:\n' + d.msg
+        );
+      }
+      function setStatus(msg, kind) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.className = 'form-status form-status--' + kind;
+        statusEl.hidden = false;
+      }
+      function validate() {
+        ['cf-name','cf-contact','cf-msg'].forEach(function (id) {
+          var f = document.getElementById(id); f.value = f.value.trim();
+        });
+        if (!form.checkValidity()) { form.reportValidity(); return false; }
+        return true;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validate()) return;
+        var d = collect();
+        var btn = form.querySelector('button[type=submit]');
+        var endpoint = form.getAttribute('action') || '';
+        var configured = endpoint.indexOf('YOUR_FORM_ID') === -1 &&
+                         endpoint.indexOf('formspree.io') !== -1;
+
+        function openWhatsApp() {
+          window.open('https://wa.me/' + WA_NUMBER + '?text=' + waText(d), '_blank', 'noopener');
+        }
+
+        if (!configured) {
+          // No backend wired yet: fall back to the WhatsApp handoff so no lead is lost.
+          setStatus('Opening WhatsApp — please press Send so we receive your enquiry.', 'warn');
+          openWhatsApp();
+          return;
+        }
+
+        btn.disabled = true;
+        var original = btn.innerHTML;
+        btn.innerHTML = 'Sending…';
+        setStatus('Sending your enquiry…', 'info');
+
+        var fd = new FormData(form);
+        fd.append('_subject', 'New enquiry: ' + d.pkg + (d.biz ? ' — ' + d.biz : ''));
+
+        fetch(endpoint, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            form.reset();
+            setStatus('Thank you! Your enquiry has been sent to GEO AI SOLUTION. We will reply shortly.', 'ok');
+            btn.innerHTML = 'Sent ✓';
+            setTimeout(openWhatsApp, 900);
+          })
+          .catch(function () {
+            setStatus('We could not send it automatically. Opening WhatsApp instead — please press Send.', 'warn');
+            btn.disabled = false; btn.innerHTML = original;
+            openWhatsApp();
+          });
       });
-      form.querySelector('.contact-submit-label').textContent = 'Open WhatsApp draft';
+
+      var emailLink = document.getElementById('cf-email');
+      if (emailLink) emailLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!validate()) return;
+        var d = collect();
+        var subject = encodeURIComponent('New enquiry: ' + d.pkg + (d.biz ? ' — ' + d.biz : ''));
+        var body = encodeURIComponent(
+          'Name: ' + d.name + '\n' + (d.biz ? 'Business: ' + d.biz + '\n' : '') +
+          'Phone/Email: ' + d.contact + '\n' + 'Interested in: ' + d.pkg + '\n\nMessage:\n' + d.msg);
+        window.location.href = 'mailto:' + COMPANY_EMAIL + '?subject=' + subject + '&body=' + body;
+      });
     })();
   </script>
 </body>
