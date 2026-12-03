@@ -1,0 +1,7 @@
+.analytics-banner { position: fixed; z-index: 99999; left: 1rem; bottom: 1rem; width: min(34rem, calc(100% - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; padding: 1rem; border: 1px solid #5a78a8; border-radius: .8rem; background: #101b30; color: #fff; box-shadow: 0 5px 30px #000a; font: 15px/1.5 Inter, sans-serif; }
+.analytics-banner[hidden] { display: none; }
+.analytics-banner p { margin: .45rem 0 .8rem; }
+.analytics-banner a { color: #9bd7ff; text-decoration: underline; }
+.analytics-banner div { display: flex; gap: .6rem; flex-wrap: wrap; }
+.analytics-banner button { flex: 1 1 10rem; min-height: 44px; padding: .55rem .8rem; border: 1px solid #9bd7ff; border-radius: .4rem; color: #fff; background: #213f68; font: inherit; cursor: pointer; }
+.analytics-banner button:focus-visible, [data-analytics-settings]:focus-visible { outline: 3px solid #ffdc70; outline-offset: 3px; }
