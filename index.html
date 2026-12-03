@@ -320,6 +320,21 @@ body::before{
   mask-image:linear-gradient(#000 0 34%, transparent 62%);
   -webkit-mask-image:linear-gradient(#000 0 34%, transparent 62%);
 }
+/* Package disclosures use the existing card and button language. */
+.packages{display:grid;gap:10px}
+.package{border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.package summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:16px 18px;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--navy)}
+.package summary::-webkit-details-marker{display:none}
+.package summary::after{content:'+';font-size:24px;line-height:1;color:var(--blue);flex:none}
+.package[open] summary::after{content:'−'}
+.package-body{padding:0 18px 18px}
+.package-body p{font-size:13px;line-height:1.7;color:var(--ink-2);margin-bottom:15px}
+.package-body .offer{padding:20px}
+.system-detail{margin-top:16px;text-align:left}
+.system-detail h3{font-size:16px;color:var(--navy);margin-bottom:6px}
+.system-detail p{font-size:13px;color:var(--ink-2);line-height:1.7;margin-bottom:12px}
+.system-detail .btn{margin-top:10px}
+.agent-list{padding-left:20px;color:var(--ink-2);font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -390,11 +405,14 @@ body::before{
   <section class="rv" id="kelas">
     <div class="shead">
       <span class="pxrow"><i></i><i></i><i></i></span>
-      <h2>Sesuai untuk mula</h2>
+      <h2>AI Consulting &amp; Training</h2>
       <span class="pxrow"><i></i><i></i><i></i></span>
     </div>
-    <p class="sbody">Pintu masuk termurah kami.</p>
-    <div class="offer">
+    <p class="sbody">Pilih pakej untuk melihat maklumat lanjut.</p>
+    <div class="packages">
+    <details class="package">
+      <summary>Murah — AI Fundamentals · RM99</summary>
+      <div class="package-body"><div class="offer">
       <div class="tagrow">
         <span class="tag">Kelas online</span>
         <span class="tag n">3 jam</span>
@@ -415,6 +433,22 @@ body::before{
         Berminat nak tahu apa AI boleh buat dalam business anda?
       </a>
       <p class="btn-note">Tekan untuk WhatsApp kami — kami balas dengan jadual &amp; details kelas.</p>
+      </div></div>
+    </details>
+    <details class="package">
+      <summary>Medium — AI Vibe Coding</summary>
+      <div class="package-body">
+        <p>Belajar membina sistem, aplikasi dan website dengan AI untuk menambah baik SOP dan engagement bisnes anda.</p>
+        <a class="btn" href="https://wa.me/60169008566?text=Hi%20GEO%20AI%2C%20saya%20ingin%20tahu%20lebih%20lanjut%20tentang%20AI%20Vibe%20Coding." target="_blank" rel="noopener">Tanya tentang AI Vibe Coding</a>
+      </div>
+    </details>
+    <details class="package">
+      <summary>High — AI Agent Automation</summary>
+      <div class="package-body">
+        <p>Terokai penggunaan AI agent untuk membantu menghasilkan poster, menyunting video, digital marketing, coding, analisis dan research.</p>
+        <a class="btn" href="https://wa.me/60169008566?text=Hi%20GEO%20AI%2C%20saya%20ingin%20tanya%20tentang%20AI%20Agent%20Automation%20dan%20hire%20AI%20agent." target="_blank" rel="noopener">Hire AI Agent</a>
+      </div>
+    </details>
     </div>
   </section>
 
@@ -452,26 +486,33 @@ body::before{
       </a>
     </div>
 
+    <div class="system-detail">
+      <h3>Done-For-You Business Systems</h3>
+      <p><strong>CRM Eagle View</strong> menggabungkan website yang SEO-friendly dengan beberapa AI agent untuk automasi bisnes.</p>
+      <a class="btn ghost" href="https://claude.ai/artifact/BcxgKfNabPibAm5YCR33kp" target="_blank" rel="noopener">Lihat CRM Eagle View</a>
+    </div>
+    <div class="cta-wrap">
+      <a class="btn ghost" href="https://wa.me/60169008566?text=Hi%20GEO%20AI%2C%20saya%20berminat%20nak%20tingkatkan%20sistem%20syarikat%20saya.%20Boleh%20share%20details%20CRM%20Eagle%20View%3F" target="_blank" rel="noopener">
+        Berminat nak tingkatkan sistem syarikat?
+      </a>
+    </div>
     <div class="soonrow">
       <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
       <span class="tx"><b>ERP System</b><span>Inventori, kewangan &amp; operasi</span></span>
       <span class="badge">Coming soon</span>
     </div>
-    <div class="soonrow">
-      <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg></span>
-      <span class="tx"><b>Agentic AI</b><span>AI buat kerja sendiri 24/7</span></span>
-      <span class="badge">Coming soon</span>
-    </div>
-
-    <div class="soonrow" style="border-style:dashed; border-color:var(--cyan); background:#fff">
-      <span class="ico" style="color:var(--blue)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
-      <span class="tx"><b>Eagle View</b><span>Combo website + AI agentic</span></span>
-      <span class="badge" style="background:var(--navy)">Coming soon</span>
-    </div>
-    <div class="cta-wrap">
-      <a class="btn ghost" href="https://wa.me/60169008566?text=Hi%20GEO%20AI%2C%20saya%20berminat%20nak%20tingkatkan%20sistem%20syarikat%20saya.%20Boleh%20maklumkan%20bila%20Eagle%20View%20launch%3F" target="_blank" rel="noopener">
-        Berminat nak tingkatkan sistem syarikat?
-      </a>
+    <div class="system-detail">
+      <h3>AI Agent à la carte</h3>
+      <p>Pilih AI agent mengikut keperluan bisnes anda:</p>
+      <ul class="agent-list">
+        <li>Video editing</li>
+        <li>Graphic design</li>
+        <li>Digital marketing + ads</li>
+        <li>HR</li>
+        <li>Research &amp; analyst</li>
+        <li>Custom AI agent</li>
+      </ul>
+      <a class="btn" href="https://wa.me/60169008566?text=Hi%20GEO%20AI%2C%20saya%20ingin%20tahu%20tentang%20AI%20Agent%20%C3%A0%20la%20carte." target="_blank" rel="noopener">Hubungi Kami</a>
     </div>
   </section>
 
@@ -511,10 +552,10 @@ body::before{
     </div>
 
     <div class="trainer">
-      <span class="av">MH</span>
+      <span class="av">A</span>
       <span>
-        <b>Muhd Hakim</b>
-        <span>AI Integration Trainer — GEO AI SOLUTION</span>
+        <b>Akiem</b>
+        <span>Lead AI Engineer — GEO AI SOLUTION</span>
       </span>
     </div>
   </section>
