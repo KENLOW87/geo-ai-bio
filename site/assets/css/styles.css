@@ -765,3 +765,79 @@ h1,h2,h3,h4,h5{ color:var(--blue-deep); }
 }
 /* any remaining dark-theme white text sitting on a white surface */
 .section--alt, .section--alt *{ color:inherit; }
+
+/* ===== click-to-expand package tiers (details/summary) ===== */
+.pkgx{
+  background:#fff; border:1px solid var(--stroke); border-radius:var(--radius);
+  box-shadow:0 10px 28px rgba(0,51,255,.08); margin-bottom:14px; overflow:hidden;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.pkgx[open]{ border-color:var(--blue); box-shadow:0 16px 40px rgba(0,51,255,.16); }
+.pkgx summary{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:20px 22px; cursor:pointer; list-style:none; min-height:64px;
+}
+.pkgx summary::-webkit-details-marker{ display:none; }
+.pkgx summary:hover{ background:var(--bg-2); }
+.pkgx summary:focus-visible{ outline:3px solid var(--cyan); outline-offset:-3px; }
+.pkgx__tier{
+  font-family:var(--font-pixel); font-size:7.5px; letter-spacing:.04em;
+  background:var(--blue); color:#fff; padding:7px 10px; border-radius:999px; flex:0 0 auto;
+}
+.pkgx__name{ font-family:var(--font-head); font-weight:700; font-size:17px; color:var(--blue-deep); flex:1 1 auto; }
+.pkgx__price{ font-family:var(--font-pixel); font-size:14px; color:var(--blue); flex:0 0 auto; }
+.pkgx__chev{
+  flex:0 0 28px; width:28px; height:28px; display:grid; place-items:center;
+  border-radius:8px; background:var(--bg-2); color:var(--blue);
+  font-size:17px; font-weight:700; transition:transform .25s ease, background .2s;
+}
+.pkgx[open] .pkgx__chev{ transform:rotate(45deg); background:var(--blue); color:#fff; }
+.pkgx__body{ padding:4px 22px 24px; border-top:1px solid var(--stroke); }
+.pkgx__body > p{ color:var(--text-soft); font-size:14.5px; margin:16px 0; }
+.pkgx__body h4{
+  font-family:var(--font-pixel); font-size:9.5px; color:var(--text-dim);
+  letter-spacing:.08em; text-transform:uppercase; margin:20px 0 12px;
+}
+.pkgx__body .ticks{ margin-bottom:18px; }
+.pkgx__body .btn{ margin-top:6px; }
+.pkgx__btnrow{ display:flex; gap:11px; flex-wrap:wrap; margin-top:10px; }
+
+/* killer product highlight */
+.pkgfull--hero{
+  border:2px solid var(--blue) !important;
+  box-shadow:0 18px 44px rgba(0,51,255,.17) !important;
+}
+.pkg__badge--star{ background:var(--yellow) !important; color:#3b2a00 !important; }
+
+/* ===== a la carte agent grid ===== */
+.alacarte{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:13px;
+}
+.alacarte__item{
+  background:#fff; border:1px solid var(--stroke); border-radius:var(--radius-sm);
+  padding:20px 16px; text-align:center;
+  box-shadow:0 8px 22px rgba(0,51,255,.07);
+  transition:transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.alacarte__item:hover{
+  transform:translateY(-3px); border-color:var(--blue-bright);
+  box-shadow:0 16px 34px rgba(0,51,255,.14);
+}
+.alacarte__ico{ font-size:26px; display:block; margin-bottom:10px; }
+.alacarte__item b{ display:block; font-size:14px; color:var(--blue-deep); margin-bottom:5px; }
+.alacarte__item span:not(.alacarte__ico){ font-size:12px; color:var(--text-dim); line-height:1.5; }
+.alacarte__item--custom{ border-style:dashed; border-color:var(--blue-bright); }
+
+@media (max-width:560px){
+  .pkgx summary{ padding:17px 16px; }
+  .pkgx__name{ font-size:15.5px; flex:1 1 100%; order:3; }
+  .pkgx__body{ padding:4px 16px 22px; }
+}
+
+/* FIX: closed <details> content must not render.
+   A global rule in this stylesheet forces display on children, which
+   defeated the browser's native hiding of unopened details panels. */
+details.pkgx:not([open]) > .pkgx__body{
+  display:none !important;
+}
+details.pkgx > summary{ position:relative; }
