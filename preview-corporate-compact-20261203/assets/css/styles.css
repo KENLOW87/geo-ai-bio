@@ -1199,3 +1199,8 @@ details.pkgx > summary{ position:relative; }
 
 /* Review-only label; does not change the corporate design. */
 .review-banner { position: relative; z-index: 10001; padding: 9px 16px; background: #082b61; color: #fff; text-align: center; font: 700 13px/1.4 Inter, sans-serif; }
+
+/* Authentic product screenshot, kept whole and subordinate to the CRM offer. */
+.eagle-demo{max-width:720px;margin:28px 0 0}
+.eagle-demo img{display:block;width:100%;height:auto;outline:1px solid #cbd6e3}
+.eagle-demo figcaption{margin-top:9px;color:#102542;font-size:1rem;line-height:1.45;font-weight:700}
