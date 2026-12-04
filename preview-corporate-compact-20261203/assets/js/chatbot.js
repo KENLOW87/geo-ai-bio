@@ -14,7 +14,7 @@
         "How can I help you automate and grow your business today?",
       chips: [
         { label: '🚀 Our Packages', to: 'packages' },
-        { label: '🎓 Online Class', to: 'class' },
+        { label: '🎓 AI Class', to: 'class' },
         { label: '💰 Pricing', to: 'pricing' },
         { label: '💬 Talk to a human', to: 'human' },
       ],
@@ -64,7 +64,7 @@
     },
     class: {
       reply:
-        "🎓 <b>Online Class</b><br>Learn how to use AI in your business — no technical background needed. " +
+        "🎓 <b>AI Fundamentals</b><br>Learn how to use AI in your business — no technical background needed. " +
         "Practical, step-by-step sessions led by our Lead AI Engineer, <b>Akiem</b>.<br><br>" +
         "<a href='online-class.html'>View the class →</a>",
       chips: [
